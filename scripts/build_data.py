@@ -815,8 +815,11 @@ def merge_flesprijzen(items, prices_path: Path) -> dict:
         old_price = item.get("flesPrijs")
         size = item.get("flesGrootte")
         fresh = []
+        from sources import is_prijs_of_koop_verboden
         for line in lines:
             if line.get("prijs") is None or not line.get("link") or not line.get("winkel"):
+                continue
+            if is_prijs_of_koop_verboden(line.get("link") or ""):
                 continue
             if size and line.get("grootte") and line["grootte"] != size:
                 continue
@@ -827,6 +830,7 @@ def merge_flesprijzen(items, prices_path: Path) -> dict:
         kept = [
             c for c in _price_candidates(item)
             if (c.get("winkel") or "").casefold() not in fresh_shops
+            and not is_prijs_of_koop_verboden(c.get("link") or "")
         ]
         allc = kept + fresh
         # Leverbaar eerst, dan laagste prijs; bij gelijke prijs blijft de bestaande staan.
@@ -1148,6 +1152,8 @@ def main(argv=None):
         if facts_filled:
             print("Feiten aangevuld: %s velden" % facts_filled, file=sys.stderr)
 
+    from sources import strip_foreign_shop_buy_links
+
     output.parent.mkdir(parents=True, exist_ok=True)
 
     from export_site import prepare_catalog
@@ -1174,6 +1180,11 @@ def main(argv=None):
                 % (row["naam"], row["naar"], row["flesGrootte"], row["flesPrijs"]),
                 file=sys.stderr,
             )
+
+    from translate import apply_translations
+    tr_stats = apply_translations(payload["items"], output.parent / "data" / "vertalingen.json")
+    if tr_stats:
+        print("Vertalingen: %s" % dict(tr_stats), file=sys.stderr)
 
     price_stats = merge_flesprijzen(payload["items"], output.parent / "prijzen.json")
     if price_stats["na"]:
@@ -1206,6 +1217,13 @@ def main(argv=None):
     speyside_m = apply_speyside_m(payload["items"])
     if speyside_m:
         print("Speyside (M): %s items naar Speyside Distillery" % speyside_m, file=sys.stderr)
+
+    dropped_links = strip_foreign_shop_buy_links(payload["items"])
+    if dropped_links:
+        print("Koop- en prijslinks naar buitenlandse winkels verwijderd: %s" % dropped_links, file=sys.stderr)
+
+    added = sum(1 for it in payload["items"] if it.get("omschrijving"))
+    images = sum(1 for it in payload["items"] if it.get("afbeelding"))
 
     # Volledige payload blijft de bron voor de publicatie; data.json wordt
     # daarna de kleine manifest. Een kopie staat naast de uitvoer als

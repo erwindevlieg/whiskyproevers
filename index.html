@@ -297,9 +297,9 @@
 
 <script>
 /* data-build */
-const DATA_BUILD = "ef26614ce7";
-const DATA_INDEX = "data/index-ef26614ce7.json";
-const DATA_CHUNK_PREFIX = "data/d/ef26614ce7-";
+const DATA_BUILD = "f2fa24034f";
+const DATA_INDEX = "data/index-f2fa24034f.json";
+const DATA_CHUNK_PREFIX = "data/d/f2fa24034f-";
 const DATA_CHUNKS = 8;
 /* /data-build */
 const VAT_ORDER = ["Oloroso","PX","Sherry","Bourbon","Wijn","Port","Rum","Cognac/Armagnac","Virgin oak","Gemengd"];
@@ -1193,7 +1193,6 @@ const state = {
 let ROWS = [];
 let REDIRECTS = {};
 let listScroll = null;
-let DESCRIPTIONS = null;
 let MAKER_WEBSITES = {};
 
 function loadMakerWebsites() {
@@ -1235,21 +1234,11 @@ function sourceLabel(url) {
     "gordonandmacphail.com": "Gordon & MacPhail",
     "douglaslaing.com": "Douglas Laing",
     "northstarspirits.com": "North Star Spirits",
-    "cadenhead.scot": "Cadenhead"
+    "cadenhead.scot": "Cadenhead",
+    "whisky.de": "whisky.de",
+    "royalmilewhiskies.com": "Royal Mile Whiskies"
   };
   return known[host] || host;
-}
-let descriptionsPromise = null;
-
-function loadDescriptions() {
-  if (DESCRIPTIONS) return Promise.resolve(DESCRIPTIONS);
-  if (!descriptionsPromise) {
-    descriptionsPromise = fetch("descriptions.json")
-      .then(res => res.ok ? res.json() : {})
-      .then(data => { DESCRIPTIONS = data || {}; return DESCRIPTIONS; })
-      .catch(() => { DESCRIPTIONS = {}; return DESCRIPTIONS; });
-  }
-  return descriptionsPromise;
 }
 
 const INDEX_CACHE_KEY = "whisky-tool-index:" + DATA_BUILD;
@@ -1327,13 +1316,18 @@ function ensureDetails(ids) {
   });
 }
 
+function vertaaldUit(code) {
+  return ({ de: "Duits", en: "Engels", fr: "Frans" })[code] || "";
+}
+
+function bronVertaaldHtml(lang) {
+  const from = vertaaldUit(lang);
+  return from ? ' <span class="bron-vertaald">vertaald uit het ' + escapeHtml(from) + "</span>" : "";
+}
+
 function descriptionFor(r) {
-  if (r.omschrijving) return { text: r.omschrijving, sourceUrl: r.omschrijvingBron || "" };
-  if (!DESCRIPTIONS) return null;
-  const keys = [r.id].concat(r.aliases || []).concat(sampleList(r).map(s => s.id).filter(Boolean));
-  for (const key of keys) {
-    const entry = DESCRIPTIONS[key];
-    if (entry && entry.text) return entry;
+  if (r.omschrijving) {
+    return { text: r.omschrijving, sourceUrl: r.omschrijvingBron || "", vertaald: r.omschrijvingVertaald || "" };
   }
   return null;
 }
@@ -2249,12 +2243,14 @@ function descriptionBlock(r) {
   const bron = desc.sourceUrl
     ? '<a class="bron" href="' + escapeAttr(desc.sourceUrl) + '" target="_blank" rel="noopener noreferrer">bron: ' + escapeHtml(label) + "</a>"
     : (label ? '<span class="bron">bron: ' + escapeHtml(label) + "</span>" : "");
+  const vertaald = bronVertaaldHtml(desc.vertaald || r.omschrijvingVertaald);
   return sectionBlock(
     "Omschrijving",
     '<div class="omschrijving' + (long ? " is-collapsed" : "") + '" id="omschrijving-text">' + richTextHtml(desc.text) + "</div>"
     + '<div class="omschrijving-meta">'
     + (long ? '<button type="button" class="lees-meer" id="leesMeer" aria-expanded="false">Lees meer</button>' : "")
     + bron
+    + vertaald
     + "</div>",
     ' id="omschrijving"'
   );
@@ -2437,7 +2433,9 @@ function renderDetail(r) {
           const link = bron && isUrl(bron)
             ? '<a class="bron" href="' + escapeAttr(bron) + '" target="_blank" rel="noopener noreferrer">bron: ' + escapeHtml(label) + "</a>"
             : (label ? '<span class="bron">bron: ' + escapeHtml(label) + "</span>" : "");
-          return '<div class="notes">' + richTextHtml(n.tekst) + "</div>" + (link ? '<div class="notes-source">' + link + "</div>" : "");
+          const vertaald = bronVertaaldHtml(n.vertaald || (noteList.length === 1 ? r.notitiesVertaald : ""));
+          const src = (link || vertaald) ? '<div class="notes-source">' + link + vertaald + "</div>" : "";
+          return '<div class="notes">' + richTextHtml(n.tekst) + "</div>" + src;
         }).join("")
       )
     : "";
@@ -2577,7 +2575,6 @@ function route() {
       };
       ensureDetails([row.id]).then(() => {
         refreshDetail();
-        if (!descriptionFor(row)) loadDescriptions().then(refreshDetail);
       });
     } else {
       renderDetailMissing();

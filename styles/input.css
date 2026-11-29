@@ -646,6 +646,7 @@
     text-decoration: none;
   }
   .bron:hover { color: hsl(var(--foreground)); text-decoration: underline; text-underline-offset: 3px; }
+  .bron-vertaald { color: hsl(var(--muted-foreground)); }
 
   .link-list { display: flex; flex-direction: column; gap: 0.5rem; }
   .ext-link {

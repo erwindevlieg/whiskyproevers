@@ -14,10 +14,14 @@ Regels
   altijd bijdragen. Teksten worden ontdubbeld en elk stuk bewaart zijn eigen
   bron.
 - Master of Malt: alleen omschrijving en proefnotities, nooit prijs of koop-link.
+- Buitenlandse winkels (zoals whisky.de): omschrijving en proefnotities mogen
+  alleen na vertaling naar het Nederlands; nooit prijs of koop-link.
 - Whiskybase wordt niet gescrapet (Cloudflare, niet omzeilen); de score en
   link komen uit het bestaande overzicht.
 - Teksten worden letterlijk overgenomen. `format_description` verandert alleen
-  witruimte en alinea-indeling, nooit woorden.
+  witruimte en alinea-indeling, nooit woorden. Een niet-Nederlandse tekst wordt
+  in de bouw vertaald (zie `translate.py`); zonder vertaling wordt hij niet
+  geëxporteerd.
 - Als een korte stub van een hogere bron (vaak Whiskysite) wordt vervangen door
   een langere omschrijving van een lagere bron, blijven de kenmerkregels uit
   die stub bewaard (zonder maat/ABV-regel en zonder winkelmeldingen) als feit
@@ -90,6 +94,15 @@ VERBODEN = {
     "drankenhandelleiden": {"flesprijs"},
 }
 
+# Hosts van buitenlandse winkels: bronvermelding bij een vertaalde tekst mag,
+# prijs en koop-link nooit (ook niet via later toegevoegde feed).
+GEEN_PRIJS_OF_KOOP_HOSTS = (
+    "whisky.de",
+    "masterofmalt.com",
+    "royalmilewhiskies.com",
+    "thewhiskyexchange.com",
+)
+
 # De stages van de runner draaien in de volgorde van de omschrijving.
 STAGE_VOLGORDE = FIELDS["omschrijving"]["volgorde"]
 
@@ -112,6 +125,47 @@ def source_key(url: str) -> str:
         if any(host == h or host.endswith("." + h) for h in spec["hosts"]):
             return key
     return "maker" if host else ""
+
+
+def _host_of(url: str) -> str:
+    return re.sub(r"^www\.", "", re.sub(r"^https?://", "", url or "").split("/")[0].lower())
+
+
+def is_prijs_of_koop_verboden(url: str) -> bool:
+    """True als deze URL niet als prijs- of bestellink mag worden gebruikt."""
+    host = _host_of(url)
+    if not host:
+        return False
+    return any(host == h or host.endswith("." + h) for h in GEEN_PRIJS_OF_KOOP_HOSTS)
+
+
+def strip_foreign_shop_buy_links(items) -> int:
+    """Verwijder prijs- en bestellinks naar buitenlandse winkels. Bron-URL's blijven."""
+    removed = 0
+
+    def drop_link(obj: dict, key: str) -> None:
+        nonlocal removed
+        url = obj.get(key)
+        if url and is_prijs_of_koop_verboden(url):
+            obj.pop(key, None)
+            removed += 1
+
+    for item in items:
+        drop_link(item, "flesLink")
+        drop_link(item, "tweedeLink")
+        drop_link(item, "sampleLink")
+        if is_prijs_of_koop_verboden(item.get("flesLink") or "") and item.get("winkel"):
+            # flesLink al weg; winkelnaam van die shop hoort daar niet meer bij
+            pass
+        for sample in item.get("samples") or []:
+            if isinstance(sample, dict):
+                drop_link(sample, "sampleLink")
+        meer = item.get("flesMeer") or []
+        if isinstance(meer, list):
+            for extra in meer:
+                if isinstance(extra, dict):
+                    drop_link(extra, "link")
+    return removed
 
 
 def describe_cascade() -> str:

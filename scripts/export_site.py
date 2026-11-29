@@ -47,8 +47,10 @@ DETAIL_FIELDS = (
     "distillerLink",
     "distillerScore",
     "bronNotities",
+    "notitiesVertaald",
     "omschrijving",
     "omschrijvingBron",
+    "omschrijvingVertaald",
     "afbeelding",
     "aliases",
     "ib",
@@ -556,6 +558,8 @@ def export_site(
         redirects.update(prepared["redirects"])
         payload["redirects"] = redirects
     items = payload["items"]
+    from sources import strip_foreign_shop_buy_links
+    strip_foreign_shop_buy_links(items)
 
     if thumb_stats is None and not skip_thumbs:
         thumb_stats = build_thumbs(
