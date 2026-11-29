@@ -55,11 +55,12 @@ Het script is bedoeld om later als GitHub Action te draaien; die staat nu niet a
 | proefnotities, tags | samenvoegen | alle bronnen |
 | flesprijs | laagste | Drankgigant, Drankdozijn, Whiskysite |
 
-Master of Malt levert nooit prijzen of koop-links. Whiskybase wordt niet gescrapet. Teksten worden letterlijk overgenomen; `format_description` past alleen witruimte en alinea's aan en herkent secties als Neus/Nose, Smaak/Palate en Afdronk/Finish.
+Master of Malt levert nooit prijzen of koop-links. Hetzelfde geldt voor andere buitenlandse winkels (zoals whisky.de): die mogen wel een omschrijving of proefnotitie leveren, maar alleen na vertaling naar het Nederlands, en nooit een prijs of bestellink. Whiskybase wordt niet gescrapet. Nederlandse teksten worden letterlijk overgenomen; `format_description` past alleen witruimte en alinea's aan en herkent secties als Neus/Nose, Smaak/Palate en Afdronk/Finish.
 
 ```bash
 python scripts/enrich_cascade.py --fetch-drankgigant   # alle stappen in cascade-volgorde
 python scripts/build_data.py pad/naar/whisky_overzicht.xlsx
+python scripts/translate.py --check                   # taaldetectie
 python scripts/check_tags.py                           # lijst en detail hebben dezelfde tags
 ```
 
@@ -115,3 +116,7 @@ Alle tags (regio, vat, stijl, kenmerken en smaak) worden in `export_site.py` ber
 Als een korte Whiskysite-stub (alleen maat/ABV of een kenmerkregel) wordt vervangen door een langere omschrijving van een lagere bron, blijven de kenmerkregels uit die stub bewaard (zonder maat/ABV-regel en zonder winkelmeldingen) als feit met bron Whiskysite. Bij een tegenstrijdig vat wint dat Whiskysite-feit; vattags komen dan niet uit de vervangende tekst.
 
 Items die geen whisky zijn (rum, tequila, cognac of gin als drank, lege sampleflessen) worden bij het bouwen niet geëxporteerd, op basis van de markering *niet van toepassing* en een naamcheck. Een volle whiskyfles die per ongeluk in de samplecategorie stond, wordt als fles opgenomen (niet als sample).
+
+## Vertalingen
+
+Omschrijvingen en proefnotities die niet in het Nederlands zijn (Engels, Duits, Frans) worden in de bouw vertaald door `scripts/translate.py`. De vertalingen staan in `data/vertalingen.json`, op de hash van de oorspronkelijke tekst, met taal, Nederlandse tekst, bron en datum, en worden hergebruikt zodat een build reproduceerbaar is. Op de detailpagina staat bij de bron dat de tekst is vertaald (bijvoorbeeld "vertaald uit het Duits"). Ontbreekt een vertaling, dan wordt de tekst niet geëxporteerd en geeft de build een waarschuwing. Met `DEEPL_API_KEY` kan later DeepL worden gebruikt; zonder die sleutel gebruikt de build alleen de cache en roept geen vertaal-API aan.
