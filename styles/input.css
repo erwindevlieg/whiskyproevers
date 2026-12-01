@@ -68,6 +68,7 @@
   [hidden] { display: none !important; }
   html { color-scheme: light; }
   html.dark { color-scheme: dark; }
+  html { overflow-x: clip; }
   html, body {
     background: hsl(var(--background));
     color: hsl(var(--foreground));
@@ -77,6 +78,7 @@
     line-height: 1.6;
     letter-spacing: -0.011em;
     min-height: 100%;
+    min-height: 100dvh;
     -webkit-font-smoothing: antialiased;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -143,9 +145,9 @@
   /* —— layout —— */
   .site-header {
     position: sticky; top: 0; z-index: 40;
-    height: var(--header-h);
+    height: calc(var(--header-h) + env(safe-area-inset-top, 0px));
     display: flex; align-items: center; gap: 0.75rem;
-    padding: 0 1.5rem;
+    padding: env(safe-area-inset-top, 0px) 1.5rem 0;
     background: hsl(var(--background) / 0.94);
     backdrop-filter: saturate(180%) blur(16px);
     -webkit-backdrop-filter: saturate(180%) blur(16px);
@@ -1812,4 +1814,418 @@
   @media (max-width: 760px) {
     .filter-top { grid-template-columns: 1fr; }
     .region-map { max-width: none; }
+  }
+
+
+  /* —— mobile app shell (max 1023px) —— */
+  .header-back { display: none; }
+  .tab-bar { display: none; }
+
+  @media (max-width: 1023px) {
+    :root { --tab-h: 3.25rem; }
+
+    body {
+      padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px));
+    }
+    body.detail-mode {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .site-nav .nav-link { display: none; }
+    .header-back[hidden] { display: none !important; }
+    body.detail-mode .header-back:not([hidden]) {
+      display: inline-flex;
+      width: 2.75rem; height: 2.75rem;
+      flex: 0 0 2.75rem;
+    }
+    body.detail-mode .header-back svg { width: 22px; height: 22px; }
+    body.detail-mode .logo { display: none; }
+
+    .theme-toggle,
+    .icon-btn.theme-toggle {
+      width: 2.75rem; height: 2.75rem;
+      flex: 0 0 2.75rem;
+    }
+
+    .tab-bar {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-around;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 45;
+      min-height: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px));
+      padding: 0.15rem 0.25rem env(safe-area-inset-bottom, 0px);
+      background: hsl(var(--background) / 0.94);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-top: 1px solid hsl(var(--border));
+    }
+    body.detail-mode .tab-bar { display: none; }
+    .tab-item {
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.12rem;
+      min-height: 3.05rem;
+      min-width: 0;
+      padding: 0.28rem 0.2rem 0.2rem;
+      color: hsl(var(--muted-foreground));
+      text-decoration: none;
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      text-align: center;
+      border-radius: calc(var(--radius) - 2px);
+    }
+    .tab-item svg { width: 22px; height: 22px; display: block; flex: 0 0 auto; }
+    .tab-item span {
+      display: block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .tab-item.is-active {
+      color: hsl(var(--foreground));
+      font-weight: 600;
+    }
+    .tab-item:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring) / 0.5);
+    }
+
+    .detail-view > .back,
+    .compare-view > .back,
+    .dist-view > .back,
+    .inzicht-view > .back { display: none; }
+
+    .list-bar {
+      top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+    }
+    .search,
+    .dist-list-view .search {
+      height: 2.75rem;
+      font-size: 1rem;
+    }
+    .filter-btn {
+      height: 2.75rem;
+      min-height: 2.75rem;
+      padding: 0 0.9rem;
+    }
+    .list-tools { gap: 0.35rem; }
+    .sort-trigger {
+      height: 2.75rem;
+      min-height: 2.75rem;
+      max-width: none;
+      padding: 0 0.55rem 0 0.75rem;
+      font-size: 0.8125rem;
+    }
+    .sort-dir,
+    .view-toggle .icon-btn {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+    .view-toggle .icon-btn svg { width: 18px; height: 18px; }
+
+    /* list cards: bigger photo, tighter type, actions row */
+    .whisky-card {
+      grid-template-columns: 5.25rem minmax(0, 1fr);
+      gap: 0.15rem 0.85rem;
+      padding: 0.8rem 0.85rem;
+      box-shadow: 0 1px 2px hsl(var(--foreground) / 0.05);
+      border-radius: var(--radius);
+    }
+    .whisky-card .photo,
+    .whisky-card .photo-card {
+      width: 5.25rem;
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      border-radius: calc(var(--radius) - 2px);
+    }
+    .whisky-card .card-main { grid-column: 2; min-width: 0; }
+    .whisky-card .card-top .name {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+    }
+    .whisky-card .sub { font-size: 0.75rem; margin-top: 0.2rem; }
+    .whisky-card .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .whisky-card .geproefd {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      padding: 0;
+    }
+    .whisky-card .geproefd input,
+    .taste-check input {
+      width: 1.15rem;
+      height: 1.15rem;
+    }
+    .whisky-card .compare-toggle {
+      min-height: 2.75rem;
+      height: 2.75rem;
+      padding: 0 0.85rem;
+      font-size: 0.8125rem;
+    }
+    .dist-card {
+      min-height: 4.25rem;
+      padding: 0.85rem 0.95rem;
+      box-shadow: 0 1px 2px hsl(var(--foreground) / 0.05);
+    }
+
+    html.view-grid .whisky-card {
+      grid-template-columns: none;
+      gap: 0;
+      padding: 0 0 0.85rem;
+      box-shadow: 0 1px 2px hsl(var(--foreground) / 0.05);
+    }
+    html.view-grid .whisky-card .photo,
+    html.view-grid .whisky-card .photo-card {
+      width: 100%;
+      grid-row: auto;
+      grid-column: auto;
+    }
+    html.view-grid .whisky-card .card-main { grid-column: auto; }
+    html.view-grid .whisky-card .geproefd {
+      position: absolute;
+      top: 0.5rem; left: 0.5rem;
+      min-width: 2.5rem;
+      min-height: 2.5rem;
+    }
+
+    /* horizontal chip scroller on cards and detail */
+    .whisky-card .chips,
+    .dist-card .chips,
+    .hero-copy .chips,
+    .detail .tags {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-right: -0.15rem;
+    }
+    .whisky-card .chips::-webkit-scrollbar,
+    .dist-card .chips::-webkit-scrollbar,
+    .hero-copy .chips::-webkit-scrollbar,
+    .detail .tags::-webkit-scrollbar { display: none; }
+    .whisky-card .chips > *,
+    .dist-card .chips > *,
+    .hero-copy .chips > *,
+    .detail .tags > * { flex: 0 0 auto; }
+    html.view-grid .whisky-card .chips { flex-wrap: wrap; overflow: visible; }
+
+    .skel-card {
+      grid-template-columns: 5.25rem minmax(0, 1fr);
+      padding: 0.8rem 0.85rem;
+    }
+    .skel-card .skel-photo {
+      width: 5.25rem;
+      height: auto;
+      aspect-ratio: 4 / 5;
+    }
+    html.view-grid .skel-card {
+      grid-template-columns: none;
+      padding: 0 0 0.85rem;
+    }
+    html.view-grid .skel-card .skel-photo {
+      width: 100%;
+      height: auto;
+    }
+
+    /* filter sheet polish */
+    #filters {
+      max-height: min(92vh, 92dvh);
+      padding: 0.2rem 1rem 0;
+    }
+    .sheet-head {
+      position: relative;
+      padding-top: 0.7rem;
+      margin: 0 0 0.75rem;
+      min-height: 2.75rem;
+    }
+    .sheet-handle {
+      position: absolute;
+      top: 0.35rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2.25rem;
+      height: 0.28rem;
+      border-radius: 999px;
+      background: hsl(var(--muted-foreground) / 0.35);
+    }
+    .sheet-head .icon-btn {
+      width: 2.75rem; height: 2.75rem;
+    }
+    .toolbar {
+      margin: 0.7rem -1rem 0;
+      padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    }
+    .sheet-apply,
+    .toolbar .btn,
+    .toolbar .reset {
+      min-height: 2.75rem;
+      height: 2.75rem;
+    }
+    .pill {
+      min-height: 2.25rem;
+      height: auto;
+      padding: 0.35rem 0.8rem;
+    }
+    .toggle-item {
+      min-height: 2.25rem;
+      height: 2.25rem;
+    }
+    .tag-search { height: 2.75rem; font-size: 1rem; }
+    .check-opt { min-height: 2.75rem; }
+
+    /* compare bar sits above the tab bar on list views */
+    .compare-bar {
+      bottom: calc(var(--tab-h) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: 0.65rem;
+    }
+    body.detail-mode .compare-bar {
+      bottom: 0;
+      padding-bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    }
+    body.has-compare-bar #listView {
+      padding-bottom: 6.5rem;
+    }
+    body.has-compare-bar:not(.detail-mode) {
+      padding-bottom: calc(var(--tab-h) + 4.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .detail-view,
+    .compare-view,
+    .inzicht-view,
+    .dist-list-view,
+    .dist-view {
+      padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .dist-list-view,
+    .inzicht-view {
+      padding-bottom: calc(1.5rem + var(--tab-h) + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* touch-friendly hero actions */
+    .hero-copy .hero-actions .btn,
+    .hero-copy .hero-actions .compare-toggle,
+    .taste-check {
+      min-height: 2.75rem;
+    }
+    .more { min-height: 2.75rem; height: 2.75rem; }
+
+    #listView { padding-bottom: 1.25rem; }
+  }
+
+  @media (max-width: 720px) {
+    .detail-view { padding-top: 0.35rem; }
+  }
+
+  /* keep 44px targets even on very narrow screens (overrides earlier 420px shrink) */
+  @media (max-width: 420px) {
+    .theme-toggle,
+    .icon-btn.theme-toggle {
+      width: 2.75rem; height: 2.75rem;
+      padding: 0;
+      flex: 0 0 2.75rem;
+    }
+    .sort-trigger {
+      height: 2.75rem;
+      font-size: 0.8125rem;
+      padding: 0 0.5rem 0 0.7rem;
+      max-width: 9.5rem;
+    }
+    .sort-dir { width: 2.75rem; height: 2.75rem; }
+  }
+
+
+  /* touch targets: 44px, list-meta stack, stronger tab active state */
+  @media (max-width: 1023px) {
+    :root { --touch: 44px; }
+    .theme-toggle,
+    .icon-btn.theme-toggle,
+    body.detail-mode .header-back:not([hidden]),
+    .sheet-head .icon-btn,
+    .sort-dir,
+    .view-toggle .icon-btn {
+      width: var(--touch);
+      height: var(--touch);
+      flex-basis: var(--touch);
+      min-width: var(--touch);
+      min-height: var(--touch);
+    }
+    .search,
+    .dist-list-view .search,
+    .filter-btn,
+    .sort-trigger,
+    .tag-search,
+    .sheet-apply,
+    .toolbar .btn,
+    .toolbar .reset,
+    .more,
+    .whisky-card .compare-toggle,
+    .hero-copy .hero-actions .compare-toggle,
+    .detail .compare-toggle {
+      min-height: var(--touch);
+      height: var(--touch);
+    }
+    .whisky-card .geproefd,
+    .taste-check {
+      min-height: var(--touch);
+    }
+    .taste-check { min-height: var(--touch); }
+    .hero-copy .hero-actions .compare-toggle,
+    .detail .compare-toggle {
+      padding: 0 0.9rem;
+      font-size: 0.8125rem;
+    }
+
+    .list-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+    .list-meta .list-tools {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+      gap: 0.4rem;
+    }
+    .list-meta .count { flex: none; width: 100%; }
+
+    .tab-item.is-active {
+      color: hsl(var(--foreground));
+      font-weight: 600;
+    }
+    .tab-item.is-active svg { stroke-width: 2.35; }
+
+    #listView { padding-bottom: 1.75rem; }
+  }
+
+  @media (max-width: 420px) {
+    .theme-toggle,
+    .icon-btn.theme-toggle,
+    .sort-dir {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      flex: 0 0 44px;
+    }
+    .sort-trigger {
+      height: 44px;
+      min-height: 44px;
+    }
   }
