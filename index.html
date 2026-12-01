@@ -2,7 +2,8 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" id="themeColorMeta">
 <title>Whisky · Sample-overzicht</title>
 <script>
 (function () {
@@ -11,6 +12,8 @@
     var dark = t === "dark" || (t !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
     if (dark) document.documentElement.classList.add("dark");
     document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    var meta = document.getElementById("themeColorMeta");
+    if (meta) meta.setAttribute("content", dark ? "#09090b" : "#ffffff");
     var view = null;
     var hash = location.hash || "";
     var qi = hash.indexOf("?");
@@ -30,6 +33,9 @@
 </head>
 <body>
   <header class="site-header">
+    <a class="icon-btn header-back" id="headerBack" href="#/" aria-label="Terug" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
     <a class="logo" href="#/" aria-label="Terug naar het overzicht">
       <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
         <rect width="36" height="36" rx="8" fill="currentColor"/>
@@ -86,6 +92,7 @@
     <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
     <section class="filters" id="filters" aria-label="Filters">
       <div class="sheet-head">
+        <div class="sheet-handle" aria-hidden="true"></div>
         <h2>Filters</h2>
         <button type="button" class="icon-btn" id="sheetClose" aria-label="Filters sluiten">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -281,6 +288,21 @@
     <article class="detail" id="distDetail"></article>
     <div class="dist-bottlings" id="distBottlings"></div>
   </div>
+
+  <nav class="tab-bar" id="tabBar" aria-label="Hoofdnavigatie">
+    <a class="tab-item is-active" id="tabList" href="#/" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      <span>Overzicht</span>
+    </a>
+    <a class="tab-item" id="tabDist" href="#/distilleerderijen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <span>Distilleerderijen</span>
+    </a>
+    <a class="tab-item" id="tabInzicht" href="#/inzicht">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4.5 3 2.5L18 8"/></svg>
+      <span>Inzicht</span>
+    </a>
+  </nav>
 
   <div class="compare-bar" id="compareBar" hidden>
     <div class="compare-bar-inner">
@@ -1475,6 +1497,8 @@ function applyTheme(pref, opts) {
   const resolved = resolvedTheme(theme);
   document.documentElement.classList.toggle("dark", resolved === "dark");
   document.documentElement.style.colorScheme = resolved;
+  const themeMeta = document.getElementById("themeColorMeta");
+  if (themeMeta) themeMeta.setAttribute("content", resolved === "dark" ? "#09090b" : "#ffffff");
   const btn = els.themeBtn || document.getElementById("themeBtn");
   if (btn) {
     const label = theme === "light" ? "licht" : theme === "dark" ? "donker" : "systeem";
@@ -1774,6 +1798,30 @@ function renderCompare(ids) {
   bindPhotos(els.compare);
 }
 
+function setNavActive(el, on) {
+  if (!el) return;
+  el.classList.toggle("is-active", on);
+  if (on) el.setAttribute("aria-current", "page");
+  else el.removeAttribute("aria-current");
+}
+
+function syncShell(view) {
+  const detail = view === "detail" || view === "compare" || view === "distillery";
+  document.body.classList.toggle("detail-mode", detail);
+  if (els.headerBack) {
+    els.headerBack.hidden = !detail;
+    els.headerBack.setAttribute("href", view === "distillery" ? "#/distilleerderijen" : "#/");
+  }
+  const tab = (view === "inzicht") ? "inzicht"
+    : (view === "dist-list" || view === "distillery") ? "dist"
+    : "list";
+  setNavActive(els.tabList, tab === "list" && !detail);
+  setNavActive(els.tabDist, tab === "dist");
+  setNavActive(els.tabInzicht, tab === "inzicht");
+  setNavActive(els.navInzicht, view === "inzicht");
+  setNavActive(els.navDist, view === "dist-list" || view === "distillery");
+}
+
 function hideMainViews() {
   els.listView.hidden = true;
   els.detailView.hidden = true;
@@ -1784,6 +1832,9 @@ function hideMainViews() {
   document.body.classList.remove("detail-mode");
   if (els.navInzicht) els.navInzicht.classList.remove("is-active");
   if (els.navDist) els.navDist.classList.remove("is-active");
+  if (els.tabList) els.tabList.classList.remove("is-active");
+  if (els.tabDist) els.tabDist.classList.remove("is-active");
+  if (els.tabInzicht) els.tabInzicht.classList.remove("is-active");
 }
 
 const jsErrors = [];
@@ -1832,6 +1883,11 @@ const els = {
   hoverCard: document.getElementById("hoverCard"),
   listSkeleton: document.getElementById("listSkeleton"),
   navInzicht: document.getElementById("navInzicht"),
+  headerBack: document.getElementById("headerBack"),
+  tabBar: document.getElementById("tabBar"),
+  tabList: document.getElementById("tabList"),
+  tabDist: document.getElementById("tabDist"),
+  tabInzicht: document.getElementById("tabInzicht"),
   themeBtn: document.getElementById("themeBtn"),
   viewList: document.getElementById("viewList"),
   viewGrid: document.getElementById("viewGrid"),
@@ -2128,8 +2184,6 @@ function cardHtml(r) {
   const meta = [abvCell(r), r.inhoud ? escapeHtml(r.inhoud) : ""].filter(Boolean).join(" · ");
   const chips = tagsHtml(r, 4) + ibChipHtml(r, true);
   return '<article class="whisky-card' + (tasted ? " tasted" : "") + '" data-slug="' + escapeAttr(r.id) + '">'
-    + '<label class="geproefd"><input type="checkbox" data-id="' + escapeAttr(id) + '"'
-    + (tasted ? " checked" : "") + ' aria-label="Geproefd: ' + escapeAttr(name) + '"></label>'
     + photoHtml(r, "card", "")
     + '<div class="card-main">'
     + '<div class="card-top">'
@@ -2138,7 +2192,11 @@ function cardHtml(r) {
     + "</div>"
     + (chips ? '<div class="chips">' + chips + "</div>" : "")
     + (meta ? '<p class="sub">' + meta + "</p>" : "")
-    + '<div class="card-actions">' + compareToggleHtml(r) + "</div>"
+    + '<div class="card-actions">'
+    + '<label class="geproefd"><input type="checkbox" data-id="' + escapeAttr(id) + '"'
+    + (tasted ? " checked" : "") + ' aria-label="Geproefd: ' + escapeAttr(name) + '"></label>'
+    + compareToggleHtml(r)
+    + "</div>"
     + "</div></article>";
 }
 
@@ -2559,9 +2617,9 @@ function route() {
   hideHoverCard();
   const loc = parseHash();
   hideMainViews();
+  syncShell(loc.view);
   if (loc.view === "detail") {
     const row = rowById(loc.id);
-    document.body.classList.add("detail-mode");
     revealView(els.detailView);
     if (row) {
       if (row.id !== loc.id) {
@@ -2603,20 +2661,17 @@ function route() {
   }
   if (loc.view === "inzicht") {
     revealView(els.inzichtView);
-    if (els.navInzicht) els.navInzicht.classList.add("is-active");
     renderInzicht();
     window.scrollTo(0, 0);
     return;
   }
   if (loc.view === "dist-list") {
-    if (els.navDist) els.navDist.classList.add("is-active");
     revealView(els.distListView);
     renderDistList();
     window.scrollTo(0, 0);
     return;
   }
   if (loc.view === "distillery") {
-    if (els.navDist) els.navDist.classList.add("is-active");
     revealView(els.distView);
     renderDistillery(loc.slug);
     window.scrollTo(0, 0);
@@ -3207,6 +3262,21 @@ function bindEvents() {
 
   document.querySelectorAll(".js-reset").forEach(btn => btn.addEventListener("click", resetFilters));
 
+  if (els.cards) {
+    els.cards.addEventListener("click", (e) => {
+      if (e.target.closest("a, input, label, button")) return;
+      const card = e.target.closest(".whisky-card[data-slug]");
+      if (card) location.hash = "#/whisky/" + encodeURIComponent(card.dataset.slug);
+    });
+  }
+  if (els.distCards) {
+    els.distCards.addEventListener("click", (e) => {
+      if (e.target.closest("a, input, label, button")) return;
+      const card = e.target.closest(".dist-card a.name, .dist-card");
+      const link = e.target.closest(".dist-card") && e.target.closest(".dist-card").querySelector("a.name");
+      if (link && link.getAttribute("href")) location.hash = link.getAttribute("href");
+    });
+  }
   els.filterBtn.addEventListener("click", () => { filtersOpen() ? closeFilters() : openFilters(); });
   els.sheetClose.addEventListener("click", closeFilters);
   els.sheetApply.addEventListener("click", closeFilters);
