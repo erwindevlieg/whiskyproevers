@@ -206,18 +206,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "bunnahabhain-13-years-old-2012-gordon-macphail-58-4-6-cl-sample",
-      "whisky": "Bunnahabhain 13 Years Old 2012 Gordon & MacPhail 58,4% 6 CL Sample",
-      "bron": "Whiskybase Shop",
-      "kandidaatNaam": "Bunnahabhain Bunnahabhain 2012 Gordon & MacPhail - Cask #2921",
-      "kandidaatUrl": "https://shop.whiskybase.com/nl/bunnahabhain-2012-gm-gordon-macphail.html",
-      "verschil": [
-        "leeftijd 13 niet op pagina"
-      ],
-      "waarschijnlijkheid": 1.15,
-      "goedgekeurd": null
-    },
-    {
       "id": "knockdhu-16-years-old-2006-chapter-7-51-5-6-cl-sample",
       "whisky": "Knockdhu 16 Years Old 2006 Chapter 7 51,5% 6 CL Sample",
       "bron": "Whiskybase Shop",
@@ -287,18 +275,6 @@
         "maat 70 cl vs 50 cl"
       ],
       "waarschijnlijkheid": 1.15,
-      "goedgekeurd": null
-    },
-    {
-      "id": "laphroaig-9-years-old-2016-signatory-cask-strength-cask-8-61-2-6-cl-sample",
-      "whisky": "Laphroaig 9 Years Old 2016 Signatory Cask Strength Cask 8 61,2% 6 CL Sample",
-      "bron": "Whiskybase Shop",
-      "kandidaatNaam": "Laphroaig Laphroaig 2016 Signatory Vintage - Cask  8",
-      "kandidaatUrl": "https://shop.whiskybase.com/nl/laphroaig-2016-sv-signatory-vintage.html",
-      "verschil": [
-        "editie cask strength vs -"
-      ],
-      "waarschijnlijkheid": 1.117,
       "goedgekeurd": null
     },
     {
@@ -393,18 +369,6 @@
       "kandidaatUrl": "https://www.dramshop.nl/nl/glasgow-distillery-2016-north-star-spirits.html",
       "verschil": [
         "leeftijd 5 niet op pagina"
-      ],
-      "waarschijnlijkheid": 0.95,
-      "goedgekeurd": null
-    },
-    {
-      "id": "glen-scotia-12-years-old-46-6-cl-sample",
-      "whisky": "Glen Scotia 12 Years Old 46% 6 CL Sample",
-      "bron": "Dramshop.nl",
-      "kandidaatNaam": "Glen Scotia 12 years",
-      "kandidaatUrl": "https://www.dramshop.nl/nl/glen-scotia-12-years.html",
-      "verschil": [
-        "ABV onbekend op pagina"
       ],
       "waarschijnlijkheid": 0.95,
       "goedgekeurd": null
@@ -962,18 +926,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "edradour-no-1-6-years-old-2020-signatory-anniversary-release-57-1-6-cl-sample",
-      "whisky": "Edradour No. 1 6 Years Old 2020 Signatory Anniversary Release 57,1% 6 CL Sample",
-      "bron": "Dramshop.nl",
-      "kandidaatNaam": "Edradour No.1 - 6 Year old - 2020 - Andrew Symington 40th anniversary Release - Signatory",
-      "kandidaatUrl": "https://www.dramshop.nl/nl/edradour-no1-6-year-old-2020-40th-anniversary-rele.html",
-      "verschil": [
-        "naam afwijkend (- | 40th andrew symington)"
-      ],
-      "waarschijnlijkheid": 0.821,
-      "goedgekeurd": null
-    },
-    {
       "id": "bunnahabhain-10-years-old-2012-the-ultimate-selection-cask-900794-46-6-cl-sample",
       "whisky": "Bunnahabhain 10 Years Old 2012 The Ultimate Selection Cask 900794 46% 6 CL Sample",
       "bron": "Dramshop.nl",
@@ -1007,18 +959,6 @@
         "ABV onbekend op pagina"
       ],
       "waarschijnlijkheid": 0.783,
-      "goedgekeurd": null
-    },
-    {
-      "id": "big-peat-10-years-old-winter-edition-2026-48-6-cl-sample",
-      "whisky": "Big Peat 10 Years Old Winter Edition 2026 48% 6 CL Sample",
-      "bron": "Dramshop.nl",
-      "kandidaatNaam": "Big Peat Winter Edition 2026",
-      "kandidaatUrl": "https://www.dramshop.nl/nl/big-peat-winter-edition-2026.html",
-      "verschil": [
-        "leeftijd 10 niet op pagina"
-      ],
-      "waarschijnlijkheid": 0.75,
       "goedgekeurd": null
     },
     {
@@ -1394,18 +1334,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "glen-grant-14-years-old-2011-gordon-macphail-57-1-6-cl-sample",
-      "whisky": "Glen Grant 14 Years Old 2011 Gordon & MacPhail 57,1% 6 CL Sample",
-      "bron": "Dramshop.nl",
-      "kandidaatNaam": "Glen Grant 2011 Made for your Moment - Gordon & Macphail",
-      "kandidaatUrl": "https://www.dramshop.nl/nl/glen-grant-2011-made-for-your-moment-gordon-macpha.html",
-      "verschil": [
-        "leeftijd 14 niet op pagina"
-      ],
-      "waarschijnlijkheid": 0.721,
-      "goedgekeurd": null
-    },
-    {
       "id": "caol-ila-13-years-old-2012-gordon-macphail-57-1-6-cl-sample",
       "whisky": "Caol Ila 13 Years Old 2012 Gordon & MacPhail 57,1% 6 CL Sample",
       "bron": "Dramshop.nl",
@@ -1413,6 +1341,18 @@
       "kandidaatUrl": "https://www.dramshop.nl/nl/coal-ila-2012-made-for-your-moment-gordon-macphail.html",
       "verschil": [
         "leeftijd 13 niet op pagina"
+      ],
+      "waarschijnlijkheid": 0.721,
+      "goedgekeurd": null
+    },
+    {
+      "id": "speyside-m-21-years-old-2005-symington-s-choice-cask-103-59-2-6-cl-sample",
+      "whisky": "Speyside (M) 21 Years Old 2005 Symington's Choice Cask 103 59,2% 6 CL Sample",
+      "bron": "Drankenhandel Leiden",
+      "kandidaatNaam": "Speyside 21(M) Speyside 21(M) 21 Years Symington's Choice Signatory Vintage 70cl",
+      "kandidaatUrl": "https://www.drankenhandelleiden.nl/speyside-21m-21-years-symingtons-choice.html",
+      "verschil": [
+        "vatnummer 103 niet op pagina"
       ],
       "waarschijnlijkheid": 0.721,
       "goedgekeurd": null
@@ -1466,18 +1406,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "aberlour-16-years-old-double-cask-matured-43-6-cl-sample",
-      "whisky": "Aberlour 16 Years Old Double Cask Matured 43% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Aberlour Aberlour 16 Years Double Cask Matured 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/aberlour-16-years-double-cask-matured.html",
-      "verschil": [
-        "ABV onbekend op pagina"
-      ],
-      "waarschijnlijkheid": 0.7,
-      "goedgekeurd": null
-    },
-    {
       "id": "glenallachie-9-years-old-2014-murray-mcdavid-57-7-6-cl-sample",
       "whisky": "Glenallachie 9 Years Old 2014 Murray McDavid 57,7% 6 CL Sample",
       "bron": "Drankenhandel Leiden",
@@ -1526,18 +1454,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "bunnahabhain-13-years-old-2012-gordon-macphail-58-4-6-cl-sample",
-      "whisky": "Bunnahabhain 13 Years Old 2012 Gordon & MacPhail 58,4% 6 CL Sample",
-      "bron": "Dramshop.nl",
-      "kandidaatNaam": "Bunnahabhain 2012 Made for your Moment - Gordon & Macphail",
-      "kandidaatUrl": "https://www.dramshop.nl/nl/bunnahabhain-2012-made-for-the-moment-gordon-macph.html",
-      "verschil": [
-        "leeftijd 13 niet op pagina"
-      ],
-      "waarschijnlijkheid": 0.65,
-      "goedgekeurd": null
-    },
-    {
       "id": "arran-amarone-cask-finish-6-cl-sample",
       "whisky": "Arran Amarone Cask Finish 6 CL Sample",
       "bron": "Dramshop.nl",
@@ -1555,42 +1471,6 @@
       "bron": "Dramshop.nl",
       "kandidaatNaam": "Compass Box Compass Box Hedonism 2024",
       "kandidaatUrl": "https://www.dramshop.nl/nl/compass-box-hedonism-2024.html",
-      "verschil": [
-        "ABV onbekend op pagina"
-      ],
-      "waarschijnlijkheid": 0.65,
-      "goedgekeurd": null
-    },
-    {
-      "id": "ardnamurchan-ad-10-years-old-release-46-8-6-cl-sample",
-      "whisky": "Ardnamurchan AD / 10 Years Old Release 46,8% 6 CL Sample",
-      "bron": "Dramshop.nl",
-      "kandidaatNaam": "Ardnamurchan AD/10:16 Cask 944",
-      "kandidaatUrl": "https://www.dramshop.nl/nl/ardnamurchan-ad-1016-cask-944.html",
-      "verschil": [
-        "ABV onbekend op pagina"
-      ],
-      "waarschijnlijkheid": 0.65,
-      "goedgekeurd": null
-    },
-    {
-      "id": "ardnamurchan-ad-46-8-6-cl-sample",
-      "whisky": "Ardnamurchan AD/ 46,8% 6 CL Sample",
-      "bron": "Dramshop.nl",
-      "kandidaatNaam": "Ardnamurchan AD/10:16 Cask 944",
-      "kandidaatUrl": "https://www.dramshop.nl/nl/ardnamurchan-ad-1016-cask-944.html",
-      "verschil": [
-        "ABV onbekend op pagina"
-      ],
-      "waarschijnlijkheid": 0.65,
-      "goedgekeurd": null
-    },
-    {
-      "id": "ardnamurchan-ad-46-8-6-cl-sample",
-      "whisky": "Ardnamurchan AD/ 46,8% 6 CL Sample",
-      "bron": "Dramshop.nl",
-      "kandidaatNaam": "Ardnamurchan AD/09:16 Cask 884",
-      "kandidaatUrl": "https://www.dramshop.nl/nl/ardnamurchan-ad-0916-cask-884.html",
       "verschil": [
         "ABV onbekend op pagina"
       ],
@@ -1912,18 +1792,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "ardnamurchan-ad-10-years-old-white-port-cask-release-52-6-cl-sample",
-      "whisky": "Ardnamurchan AD / 10 Years Old White Port Cask Release 52% 6 CL Sample",
-      "bron": "Dramshop.nl",
-      "kandidaatNaam": "Ardnamurchan 10 years old - White Port Cask Release",
-      "kandidaatUrl": "https://www.dramshop.nl/nl/ardnamurchan-10-years-old-white-port-cask-release.html",
-      "verschil": [
-        "naam afwijkend (ad | -)"
-      ],
-      "waarschijnlijkheid": 0.6,
-      "goedgekeurd": null
-    },
-    {
       "id": "bus-single-cask-tawny-port-54-6-cl-sample",
       "whisky": "Bus Single Cask Tawny Port 54% 6 CL Sample",
       "bron": "Drankenhandel Leiden",
@@ -1931,18 +1799,6 @@
       "kandidaatUrl": "https://www.drankenhandelleiden.nl/bus-single-cask-tawny-port.html",
       "verschil": [
         "maat 70 cl vs 50 cl"
-      ],
-      "waarschijnlijkheid": 0.6,
-      "goedgekeurd": null
-    },
-    {
-      "id": "big-peat-10-years-old-winter-edition-2026-48-6-cl-sample",
-      "whisky": "Big Peat 10 Years Old Winter Edition 2026 48% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Big Peat Big Peat 10 Years Winter Edition 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/big-peat-10-years-winter-edition.html",
-      "verschil": [
-        "naam afwijkend (geen zekere naam-match)"
       ],
       "waarschijnlijkheid": 0.6,
       "goedgekeurd": null
@@ -2069,18 +1925,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "paul-john-christmas-edition-2025-release-48-6-cl-sample",
-      "whisky": "Paul John Christmas Edition 2025 Release 48% 6 CL Sample",
-      "bron": "Whiskybase Shop",
-      "kandidaatNaam": "Paul John Paul John Christmas Edition 2026",
-      "kandidaatUrl": "https://shop.whiskybase.com/nl/paul-john-christmas-edition-2026.html",
-      "verschil": [
-        "naam afwijkend (geen zekere naam-match)"
-      ],
-      "waarschijnlijkheid": 0.55,
-      "goedgekeurd": null
-    },
-    {
       "id": "whisky-paul-john-classic-cask-strength-55-2-6-cl-sample",
       "whisky": "Whisky Paul John Classic Cask Strength 55,2% 6 CL Sample",
       "bron": "Whiskybase Shop",
@@ -2095,6 +1939,18 @@
     {
       "id": "kilchoman-sanaig-cask-strength-2026-release-57-5-6-cl-sample",
       "whisky": "Kilchoman Sanaig Cask Strength 2026 Release 57,5% 6 CL Sample",
+      "bron": "Whiskybase Shop",
+      "kandidaatNaam": "Kilchoman Kilchoman Sanaig - Cask Strength",
+      "kandidaatUrl": "https://shop.whiskybase.com/nl/kilchoman-sanaig-165325247.html",
+      "verschil": [
+        "naam afwijkend (geen zekere naam-match)"
+      ],
+      "waarschijnlijkheid": 0.55,
+      "goedgekeurd": null
+    },
+    {
+      "id": "kilchoman-sanaig-cask-strength-2025-release-57-8-6-cl-sample",
+      "whisky": "Kilchoman Sanaig Cask Strength 2025 Release 57,8% 6 CL Sample",
       "bron": "Whiskybase Shop",
       "kandidaatNaam": "Kilchoman Kilchoman Sanaig - Cask Strength",
       "kandidaatUrl": "https://shop.whiskybase.com/nl/kilchoman-sanaig-165325247.html",
@@ -2124,18 +1980,6 @@
       "kandidaatUrl": "https://www.drankenhandelleiden.nl/bowmore-10-years-cask-strength-collection.html",
       "verschil": [
         "vatnummer 26 niet op pagina"
-      ],
-      "waarschijnlijkheid": 0.55,
-      "goedgekeurd": null
-    },
-    {
-      "id": "laphroaig-9-years-old-2016-signatory-cask-strength-cask-8-61-2-6-cl-sample",
-      "whisky": "Laphroaig 9 Years Old 2016 Signatory Cask Strength Cask 8 61,2% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Laphroaig Laphroaig 9 Years Cask Strength Collection Signatory Vintage 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/laphroaig-9-years-cask-strength-collection.html",
-      "verschil": [
-        "vatnummer 8 niet op pagina"
       ],
       "waarschijnlijkheid": 0.55,
       "goedgekeurd": null
@@ -2501,18 +2345,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "glen-scotia-7-years-old-campbeltown-malt-festival-edition-2026-53-9-6-cl-sample",
-      "whisky": "Glen Scotia 7 Years Old Campbeltown Malt Festival Edition 2026 53,9% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Glen Scotia Glen Scotia 7 Years Campbeltown Malts Festival 2026 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/glen-scotia-7-years-malts-festival-2026.html",
-      "verschil": [
-        "naam afwijkend (- | malts)"
-      ],
-      "waarschijnlijkheid": 0.517,
-      "goedgekeurd": null
-    },
-    {
       "id": "balvenie-14-years-old-caribbean-cask-43-6-cl-sample",
       "whisky": "Balvenie 14 Years Old Caribbean Cask 43% 6 CL Sample",
       "bron": "Whiskysite.nl (fles)",
@@ -2586,19 +2418,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "ben-nevis-12-years-old-2014-the-ultimate-selection-cask-430-432-46-6-cl-sample",
-      "whisky": "Ben Nevis 12 Years Old 2014 The Ultimate Selection Cask 430 + 432 46% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Ben Nevis Ben Nevis 2014 The Ultimate 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/ben-nevis-2014-the-ultimate.html",
-      "verschil": [
-        "leeftijd 12 niet op pagina",
-        "vatnummer 430 niet op pagina"
-      ],
-      "waarschijnlijkheid": 0.5,
-      "goedgekeurd": null
-    },
-    {
       "id": "ledaig-hebridean-moon-10-years-old-58-8-6-cl-sample",
       "whisky": "Ledaig Hebridean Moon 10 Years Old 58,8% 6 CL Sample",
       "bron": "Drankenhandel Leiden",
@@ -2659,30 +2478,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "glenlivet-15-years-old-french-oak-reserve-40-6-cl-sample",
-      "whisky": "Glenlivet 15 Years Old French Oak Reserve 40% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Glenlivet Glenlivet 15 Years French Oak 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/glenlivet-15-years-french-oak.html",
-      "verschil": [
-        "naam afwijkend (reserve | -)"
-      ],
-      "waarschijnlijkheid": 0.45,
-      "goedgekeurd": null
-    },
-    {
-      "id": "benromach-12-years-old-sherry-cask-matured-46-6-cl-sample",
-      "whisky": "Benromach 12 Years Old Sherry Cask Matured 46% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Benromach Benromach 12 Years Exclusively Sherry Cask Matured 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/benromach-12-years-exclusively-sherry-cask-matured.html",
-      "verschil": [
-        "naam afwijkend (- | exclusively)"
-      ],
-      "waarschijnlijkheid": 0.45,
-      "goedgekeurd": null
-    },
-    {
       "id": "cardhu-red-wine-cask-12-years-old-40-6-cl-sample",
       "whisky": "Cardhu Red Wine Cask 12 Years Old 40% 6 CL Sample",
       "bron": "Drankenhandel Leiden",
@@ -2690,30 +2485,6 @@
       "kandidaatUrl": "https://www.drankenhandelleiden.nl/cardhu-12-years-wine-cask-matured.html",
       "verschil": [
         "vatnummer 12 niet op pagina"
-      ],
-      "waarschijnlijkheid": 0.45,
-      "goedgekeurd": null
-    },
-    {
-      "id": "tomatin-2006-portuguese-collection-madeira-edition-46-6-cl-sample",
-      "whisky": "Tomatin 2006 Portuguese Collection Madeira Edition 46% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Tomatin Tomatin 2006 15 Years The Madeira Edition 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/tomatin-2006-15-years-the-madeira-edition-70cl.html",
-      "verschil": [
-        "pagina noemt leeftijd 15"
-      ],
-      "waarschijnlijkheid": 0.45,
-      "goedgekeurd": null
-    },
-    {
-      "id": "balvenie-the-stories-14-years-old-the-week-of-peat-48-3-6-cl-sample",
-      "whisky": "Balvenie The Stories 14 Years Old The Week Of Peat 48,3% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Balvenie Balvenie 14 Years The Week of Peat 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/balvenie-14-years-the-week-of-peat.html",
-      "verschil": [
-        "naam afwijkend (stories | -)"
       ],
       "waarschijnlijkheid": 0.45,
       "goedgekeurd": null
@@ -2976,19 +2747,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "balmenach-10-years-old-2016-the-ultimate-selection-cask-25-29-46-6-cl-sample",
-      "whisky": "Balmenach 10 Years Old 2016 The Ultimate Selection Cask 25 + 29 46% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Balmenach Balmenach 2016 The Ultimate 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/balmenach-2016-the-ultimate.html",
-      "verschil": [
-        "leeftijd 10 niet op pagina",
-        "vatnummer 25 niet op pagina"
-      ],
-      "waarschijnlijkheid": 0.4,
-      "goedgekeurd": null
-    },
-    {
       "id": "arran-amarone-cask-finish-6-cl-sample",
       "whisky": "Arran Amarone Cask Finish 6 CL Sample",
       "bron": "Drankenhandel Leiden",
@@ -3081,18 +2839,6 @@
       "kandidaatUrl": "https://www.dramshop.nl/nl/teeling-b-t-2008-px.html",
       "verschil": [
         "leeftijd 14 niet op pagina"
-      ],
-      "waarschijnlijkheid": 0.383,
-      "goedgekeurd": null
-    },
-    {
-      "id": "glen-scotia-double-barrel-rum-cask-finish-46-6-cl-sample",
-      "whisky": "Glen Scotia Double Barrel Rum Cask Finish 46% 6 CL Sample",
-      "bron": "Whiskybase Shop",
-      "kandidaatNaam": "Glen Scotia Glen Scotia Double Cask Rum Cask Finish",
-      "kandidaatUrl": "https://shop.whiskybase.com/nl/glen-scotia-double-cask-rum-cask-finish.html",
-      "verschil": [
-        "naam afwijkend (barrel | -)"
       ],
       "waarschijnlijkheid": 0.383,
       "goedgekeurd": null
@@ -3214,18 +2960,6 @@
       "kandidaatUrl": "https://shop.whiskybase.com/nl/boann-distillery-single-pot-still-marsala-cask.html",
       "verschil": [
         "naam afwijkend (- | distillery)"
-      ],
-      "waarschijnlijkheid": 0.35,
-      "goedgekeurd": null
-    },
-    {
-      "id": "glen-scotia-7-years-old-campbeltown-malt-festival-edition-2026-53-9-6-cl-sample",
-      "whisky": "Glen Scotia 7 Years Old Campbeltown Malt Festival Edition 2026 53,9% 6 CL Sample",
-      "bron": "Whiskybase Shop",
-      "kandidaatNaam": "Glen Scotia Glen Scotia 07-year-old - Campbeltown Malts Festival 2026",
-      "kandidaatUrl": "https://shop.whiskybase.com/nl/glen-scotia-07-year-old.html",
-      "verschil": [
-        "naam afwijkend (- | malts)"
       ],
       "waarschijnlijkheid": 0.35,
       "goedgekeurd": null
@@ -3400,18 +3134,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "bruichladdich-octomore-edition-16-2-58-1-6-cl-sample",
-      "whisky": "Bruichladdich Octomore Edition 16.2 58,1% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Bruichladdich Octomore 16.2 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/bruichladdich-octomore-16-2.html",
-      "verschil": [
-        "ABV onbekend op pagina"
-      ],
-      "waarschijnlijkheid": 0.317,
-      "goedgekeurd": null
-    },
-    {
       "id": "bruichladdich-octomore-edition-17-3-60-9-6-cl-sample",
       "whisky": "Bruichladdich Octomore Edition 17.3 60,9% 6 CL Sample",
       "bron": "Drankenhandel Leiden",
@@ -3529,31 +3251,6 @@
         "samplemaat 6 cl"
       ],
       "waarschijnlijkheid": 0.317,
-      "goedgekeurd": null
-    },
-    {
-      "id": "glenlivet-15-years-old-french-oak-reserve-40-6-cl-sample",
-      "whisky": "Glenlivet 15 Years Old French Oak Reserve 40% 6 CL Sample",
-      "bron": "Whiskybase Shop",
-      "kandidaatNaam": "Glenlivet Glenlivet 15-year-old French Oak",
-      "kandidaatUrl": "https://shop.whiskybase.com/nl/glenlivet-15-year-old-118415951.html",
-      "verschil": [
-        "naam afwijkend (reserve | -)"
-      ],
-      "waarschijnlijkheid": 0.3,
-      "goedgekeurd": null
-    },
-    {
-      "id": "lagg-distillery-small-batch-quarter-cask-6-years-old-56-6-cl-sample",
-      "whisky": "Lagg Distillery Small Batch Quarter Cask 6 Years Old 56% 6 CL Sample",
-      "bron": "Whiskybase Shop",
-      "kandidaatNaam": "Lagg Lagg Small Batch - Quarter Cask",
-      "kandidaatUrl": "https://shop.whiskybase.com/nl/lagg-quarter-cask.html",
-      "verschil": [
-        "leeftijd 6 niet op pagina",
-        "vatnummer 6 niet op pagina"
-      ],
-      "waarschijnlijkheid": 0.3,
       "goedgekeurd": null
     },
     {
@@ -3716,18 +3413,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "big-peat-10-years-old-winter-edition-2026-48-6-cl-sample",
-      "whisky": "Big Peat 10 Years Old Winter Edition 2026 48% 6 CL Sample",
-      "bron": "Whiskybase Shop",
-      "kandidaatNaam": "Big Peat Big Peat 1992 - The Black Edition - 48.3%",
-      "kandidaatUrl": "https://shop.whiskybase.com/nl/big-peat-1992-the-black-edition-douglas-laing.html",
-      "verschil": [
-        "leeftijd 10 niet op pagina"
-      ],
-      "waarschijnlijkheid": 0.25,
-      "goedgekeurd": null
-    },
-    {
       "id": "royal-brackla-12-years-old-new-label-46-6-cl-sample",
       "whisky": "Royal Brackla 12 Years Old New Label 46% 6 CL Sample",
       "bron": "Drankenhandel Leiden",
@@ -3881,30 +3566,6 @@
         "leeftijd 10 niet op pagina"
       ],
       "waarschijnlijkheid": 0.25,
-      "goedgekeurd": null
-    },
-    {
-      "id": "kanosuke-single-malt-peated-48-6-cl-sample",
-      "whisky": "Kanosuke Single Malt Peated 48% 6 CL Sample",
-      "bron": "Whiskybase Shop",
-      "kandidaatNaam": "Kanosuke Kanosuke Single Malt Peated Japanese Whisky",
-      "kandidaatUrl": "https://shop.whiskybase.com/nl/kanosuke-single-malt-peated-japanese-whisky.html",
-      "verschil": [
-        "naam afwijkend (- | japanese)"
-      ],
-      "waarschijnlijkheid": 0.217,
-      "goedgekeurd": null
-    },
-    {
-      "id": "lagg-distillery-kilmory-46-6-cl-sample",
-      "whisky": "Lagg Distillery Kilmory 46% 6 CL Sample",
-      "bron": "Whiskybase Shop",
-      "kandidaatNaam": "Lagg Lagg Kilmory",
-      "kandidaatUrl": "https://shop.whiskybase.com/nl/lagg-2019-144387645.html",
-      "verschil": [
-        "naam afwijkend (distillery | -)"
-      ],
-      "waarschijnlijkheid": 0.217,
       "goedgekeurd": null
     },
     {
@@ -4070,6 +3731,19 @@
       "goedgekeurd": null
     },
     {
+      "id": "kilchoman-sanaig-cask-strength-2025-release-57-8-6-cl-sample",
+      "whisky": "Kilchoman Sanaig Cask Strength 2025 Release 57,8% 6 CL Sample",
+      "bron": "Whiskybase Shop",
+      "kandidaatNaam": "Kilchoman Kilchoman Sanaig",
+      "kandidaatUrl": "https://shop.whiskybase.com/nl/kilchoman-sanaig-131058149.html",
+      "verschil": [
+        "ABV onbekend op pagina",
+        "editie cask strength vs -"
+      ],
+      "waarschijnlijkheid": 0.2,
+      "goedgekeurd": null
+    },
+    {
       "id": "kilchoman-small-batch-french-inspiration-1-49-7-6-cl-sample",
       "whisky": "Kilchoman Small Batch French Inspiration #1 49,7% 6 CL Sample",
       "bron": "Whiskysite.nl (fles)",
@@ -4096,6 +3770,19 @@
     {
       "id": "kilchoman-sanaig-cask-strength-2026-release-57-5-6-cl-sample",
       "whisky": "Kilchoman Sanaig Cask Strength 2026 Release 57,5% 6 CL Sample",
+      "bron": "Whiskysite.nl (fles)",
+      "kandidaatNaam": "Kilchoman Sanaig 0,70 ltr 46%",
+      "kandidaatUrl": "https://www.whiskysite.nl/nl/kilchoman-sanaig.html",
+      "verschil": [
+        "ABV onbekend op pagina",
+        "editie cask strength vs -"
+      ],
+      "waarschijnlijkheid": 0.2,
+      "goedgekeurd": null
+    },
+    {
+      "id": "kilchoman-sanaig-cask-strength-2025-release-57-8-6-cl-sample",
+      "whisky": "Kilchoman Sanaig Cask Strength 2025 Release 57,8% 6 CL Sample",
       "bron": "Whiskysite.nl (fles)",
       "kandidaatNaam": "Kilchoman Sanaig 0,70 ltr 46%",
       "kandidaatUrl": "https://www.whiskysite.nl/nl/kilchoman-sanaig.html",
@@ -4169,30 +3856,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "eden-mill-the-guard-bridge-46-6-cl-sample",
-      "whisky": "Eden Mill The Guard Bridge 46% 6 CL Sample",
-      "bron": "Dramshop.nl",
-      "kandidaatNaam": "Eden Mill - The Gaurd Bridge",
-      "kandidaatUrl": "https://www.dramshop.nl/nl/eden-mill-the-gaurd-bridge.html",
-      "verschil": [
-        "naam afwijkend (guard | gaurd)"
-      ],
-      "waarschijnlijkheid": 0.15,
-      "goedgekeurd": null
-    },
-    {
-      "id": "filey-bay-moscatel-finish-46-6-cl-sample",
-      "whisky": "Filey Bay Moscatel Finish 46% 6 CL Sample",
-      "bron": "Whiskybase Shop",
-      "kandidaatNaam": "Filey Bay Filey Bay Yorkshire Single Malt Moscatel #4",
-      "kandidaatUrl": "https://shop.whiskybase.com/nl/filey-bay-yorkshire-single-malt-whisky-163425344.html",
-      "verschil": [
-        "naam afwijkend (- | yorkshire)"
-      ],
-      "waarschijnlijkheid": 0.15,
-      "goedgekeurd": null
-    },
-    {
       "id": "kilchoman-loch-gorm-2026-edition-10-years-old-46-6-cl-sample",
       "whisky": "Kilchoman Loch Gorm 2026 Edition 10 Years Old 46% 6 CL Sample",
       "bron": "Whiskybase Shop",
@@ -4249,18 +3912,6 @@
       "kandidaatUrl": "https://www.drankenhandelleiden.nl/millstone-american-oak-70cl.html",
       "verschil": [
         "editie peated vs -"
-      ],
-      "waarschijnlijkheid": 0.15,
-      "goedgekeurd": null
-    },
-    {
-      "id": "big-peat-the-sinterklaas-edition-2026-56-4-6-cl-sample",
-      "whisky": "Big Peat The Sinterklaas Edition 2026 56,4% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Big Peat Big Peat The 2nd Sinterklaas Edition 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/big-peat-the-2nd-sinterklaas-edition.html",
-      "verschil": [
-        "naam afwijkend (geen zekere naam-match)"
       ],
       "waarschijnlijkheid": 0.15,
       "goedgekeurd": null
@@ -4559,19 +4210,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "big-peat-10-years-old-winter-edition-2026-48-6-cl-sample",
-      "whisky": "Big Peat 10 Years Old Winter Edition 2026 48% 6 CL Sample",
-      "bron": "Dramshop.nl",
-      "kandidaatNaam": "Big Peat",
-      "kandidaatUrl": "https://www.dramshop.nl/nl/big-peat.html",
-      "verschil": [
-        "ABV onbekend op pagina",
-        "leeftijd 10 niet op pagina"
-      ],
-      "waarschijnlijkheid": 0.067,
-      "goedgekeurd": null
-    },
-    {
       "id": "bunnahabhain-beach-bonfires-sweet-cherry-cooper-s-choice-golden-cut-50-6-cl-sample",
       "whisky": "Bunnahabhain ''Beach Bonfires & Sweet Cherry'' Cooper's Choice Golden Cut 50% 6 CL Sample",
       "bron": "Dramshop.nl",
@@ -4592,19 +4230,6 @@
       "verschil": [
         "ABV onbekend op pagina",
         "pagina noemt leeftijd 12"
-      ],
-      "waarschijnlijkheid": 0.067,
-      "goedgekeurd": null
-    },
-    {
-      "id": "blair-athol-2014-signatory-vintage-100-proof-edition-64-57-1-6-cl-sample",
-      "whisky": "Blair Athol 2014 Signatory Vintage 100 Proof Edition #64 57,1% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Blair Athol Blair Athol 11 Years Signatory Vintage 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/blair-athol-11-years-signatory-vintage.html",
-      "verschil": [
-        "pagina noemt leeftijd 11",
-        "editie 100 proof vs -"
       ],
       "waarschijnlijkheid": 0.067,
       "goedgekeurd": null
@@ -4802,30 +4427,6 @@
       "goedgekeurd": null
     },
     {
-      "id": "rampur-asava-indian-single-malt-45-6-cl-sample",
-      "whisky": "Rampur Asava Indian Single Malt 45% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Rampur Rampur Asava 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/rampur-asava-70cl.html",
-      "verschil": [
-        "naam afwijkend (indian | -)"
-      ],
-      "waarschijnlijkheid": 0.05,
-      "goedgekeurd": null
-    },
-    {
-      "id": "finlaggan-original-40-6-cl-sample",
-      "whisky": "Finlaggan Original 40% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Finlaggan Finlaggan Original Peaty 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/finlaggan-original-peaty.html",
-      "verschil": [
-        "naam afwijkend (- | peaty)"
-      ],
-      "waarschijnlijkheid": 0.05,
-      "goedgekeurd": null
-    },
-    {
       "id": "irish-whiskey-roe-co-cask-strength-62-3-6-cl-sample",
       "whisky": "Irish Whiskey Roe & Co Cask Strength 62,3% 6 CL Sample",
       "bron": "Drankenhandel Leiden",
@@ -4857,30 +4458,6 @@
       "kandidaatUrl": "https://www.drankenhandelleiden.nl/kilchoman-french-inspiration-2.html",
       "verschil": [
         "naam afwijkend (batch small | -)"
-      ],
-      "waarschijnlijkheid": 0.05,
-      "goedgekeurd": null
-    },
-    {
-      "id": "lagg-distillery-corriecravie-edition-55-6-cl-sample",
-      "whisky": "Lagg Distillery Corriecravie Edition 55% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Lagg Lagg Corriecravie Edition 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/lagg-corriecravie-edition.html",
-      "verschil": [
-        "naam afwijkend (distillery | -)"
-      ],
-      "waarschijnlijkheid": 0.05,
-      "goedgekeurd": null
-    },
-    {
-      "id": "lagg-distillery-kilmory-46-6-cl-sample",
-      "whisky": "Lagg Distillery Kilmory 46% 6 CL Sample",
-      "bron": "Drankenhandel Leiden",
-      "kandidaatNaam": "Lagg Lagg Kilmory Edition 70cl",
-      "kandidaatUrl": "https://www.drankenhandelleiden.nl/lagg-kilmory-edition.html",
-      "verschil": [
-        "naam afwijkend (distillery | -)"
       ],
       "waarschijnlijkheid": 0.05,
       "goedgekeurd": null

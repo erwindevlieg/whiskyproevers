@@ -1288,15 +1288,15 @@
     }
   },
   "glenlivet-caribbean-reserve-40-6-cl-sample": {
-    "finishType": {
-      "w": "finish",
-      "b": "https://www.drankgigant.nl/the-glenlivet-caribbean-reserve.html"
-    },
     "vatSoort": {
       "w": [
         "Barrel"
       ],
-      "b": "https://www.whiskysite.nl/nl/the-glenlivet-caribbean-reserve.html"
+      "b": "https://www.whiskysite.nl/nl/glenlivet-caribbean-reserve-40-6-cl-sample.html"
+    },
+    "finishType": {
+      "w": "finish",
+      "b": "https://www.whiskysite.nl/nl/glenlivet-caribbean-reserve-40-6-cl-sample.html"
     }
   },
   "glenlossie-10-years-old-2010-lady-of-the-glen-56-2-6-cl-sample": {
@@ -1376,7 +1376,7 @@
   "knockando-15-years-old-rich-matured-43-6-cl-sample": {
     "refill": {
       "w": true,
-      "b": "https://www.whiskysite.nl/nl/knockando-15-years-old-rich-matured.html"
+      "b": "https://www.whiskysite.nl/nl/knockando-15-years-old-rich-matured-43-6-cl-sample.html"
     }
   },
   "knockando-2008-signatory-cask-strength-cask-101-50-5-6-cl-sample": {
@@ -1982,16 +1982,6 @@
     "firstFill": {
       "w": true,
       "b": "vattype"
-    }
-  },
-  "macduff-2011-signatory-vintage-100-proof-edition-55-57-1-6-cl-sample": {
-    "firstFill": {
-      "w": true,
-      "b": "https://shop.whiskybase.com/nl/macduff-2011-sv-signatory-vintage.html"
-    },
-    "refill": {
-      "w": true,
-      "b": "https://shop.whiskybase.com/nl/macduff-2011-sv-signatory-vintage.html"
     }
   },
   "old-perth-vintage-2009-53-6-6-cl-sample": {
@@ -2650,11 +2640,11 @@
     },
     "nietKoudgefilterd": {
       "w": true,
-      "b": "https://www.gall.nl/the-whistler-oloroso-sherry-cask-finish-70cl-419559.html"
+      "b": "https://www.drankgigant.nl/the-whistler-oloroso-sherry-cask.html"
     },
     "natuurlijkeKleur": {
       "w": true,
-      "b": "https://www.gall.nl/the-whistler-oloroso-sherry-cask-finish-70cl-419559.html"
+      "b": "https://www.drankgigant.nl/the-whistler-oloroso-sherry-cask.html"
     }
   },
   "tomintoul-white-port-cask-finish-40-6-cl-sample": {
@@ -3425,26 +3415,20 @@
       "b": "https://www.drankgigant.nl/glen-garioch-12-year.html"
     }
   },
-  "glen-scotia-12-years-old-46-6-cl-sample": {
-    "firstFill": {
-      "w": true,
-      "b": "https://shop.whiskybase.com/nl/glen-scotia-12-year-old-159815808.html"
-    }
-  },
   "glen-scotia-5-years-old-2016-bottled-for-whiskysite-nl-56-7-6-cl-sample": {
     "vatNummer": {
       "w": "21/769-8",
-      "b": "https://www.whiskysite.nl/nl/glen-scotia-5-years-old-2016-bottled-for-140277265.html"
+      "b": "vattype"
     },
     "firstFill": {
       "w": true,
-      "b": "https://www.whiskysite.nl/nl/glen-scotia-5-years-old-2016-bottled-for-140277265.html"
+      "b": "vattype"
     },
     "vatSoort": {
       "w": [
         "Hogshead"
       ],
-      "b": "https://www.whiskysite.nl/nl/glen-scotia-5-years-old-2016-bottled-for-140277265.html"
+      "b": "vattype"
     }
   },
   "glen-scotia-double-barrel-rum-cask-finish-46-6-cl-sample": {
@@ -4799,16 +4783,6 @@
       "b": "https://www.whiskysite.nl/nl/balcones-texas-rye-100-proof-50-6-cl-sample.html"
     }
   },
-  "ballechin-10-years-old-46-6-cl-sample": {
-    "ppm": {
-      "w": "50",
-      "b": "https://www.gall.nl/ballechin-10-years-70cl-700215.html"
-    },
-    "ppmWaarde": {
-      "w": 50.0,
-      "b": "https://www.gall.nl/ballechin-10-years-70cl-700215.html"
-    }
-  },
   "big-peat-15th-anniversary-red-wine-cask-finish-50-6-cl-sample": {
     "finishType": {
       "w": "finish",
@@ -5930,6 +5904,48 @@
     "oplage": {
       "w": 283,
       "b": "https://www.whiskysite.nl/nl/venezuela-2009-single-barrel-selection-549-6-cl-sa.html"
+    }
+  },
+  "turntable-paradise-funk-46-6-cl-sample": {
+    "vatSoort": {
+      "w": [
+        "Barrel"
+      ],
+      "b": "https://www.whiskysite.nl/nl/turntable-paradise-funk-46-6-cl-sample.html"
+    }
+  },
+  "turntable-smokin-riff-46-6-cl-sample": {
+    "vatSoort": {
+      "w": [
+        "Puncheon",
+        "Barrel"
+      ],
+      "b": "https://www.whiskysite.nl/nl/turntable-smokin-riff-46-6-cl-sample.html"
+    }
+  },
+  "turntable-track-5-harder-better-faster-stronger-59-1-6-cl-sample": {
+    "firstFill": {
+      "w": true,
+      "b": "https://www.whiskysite.nl/nl/turntable-track-5-harder-better-faster-stronger-59.html"
+    },
+    "vatSoort": {
+      "w": [
+        "Butt",
+        "Barrel"
+      ],
+      "b": "https://www.whiskysite.nl/nl/turntable-track-5-harder-better-faster-stronger-59.html"
+    }
+  },
+  "kilchoman-sanaig-cask-strength-2025-release-57-8-6-cl-sample": {
+    "vatsterkte": {
+      "w": true,
+      "b": "naam"
+    }
+  },
+  "four-roses-small-batch-limited-edition-2026-54-6-6-cl-sample": {
+    "finishType": {
+      "w": "finish",
+      "b": "https://www.whiskysite.nl/nl/four-roses-small-batch-limited-edition-2026-546-6.html"
     }
   }
 }
